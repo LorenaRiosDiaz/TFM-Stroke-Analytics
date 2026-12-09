@@ -1,0 +1,164 @@
+/* Tablas */
+
+table.dataTable {
+    color: var(--stroke-text);
+}
+
+table.dataTable thead th {
+    background-color: #232C3D;
+    color: var(--stroke-pink-light);
+}
+
+/* Texto */
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--stroke-muted) !important;
+}
+
+/* =====================================================
+   STROKE ANALYTICS - VERSION 0.3
+   Refuerzo de estilos
+   ===================================================== */
+
+/* Navegación superior */
+
+body .navbar {
+    background: #151B27 !important;
+    border-bottom: 1px solid #30394A !important;
+}
+
+body .navbar .navbar-brand {
+    color: #F1F5F9 !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand-accent {
+    color: #F472B6 !important;
+}
+
+body .navbar .navbar-brand svg {
+    color: #EC4899 !important;
+    margin-right: 8px;
+}
+
+body .navbar .nav-link {
+    color: #CBD5E1 !important;
+    padding: 14px 16px;
+}
+
+body .navbar .nav-link.active {
+    color: #F472B6 !important;
+    border-bottom: 3px solid #EC4899 !important;
+}
+
+/* Indicadores principales */
+
+body .bslib-value-box {
+    background: #1C2331 !important;
+    color: #F1F5F9 !important;
+    border: 1px solid #30394A !important;
+    border-radius: 12px;
+}
+
+body .bslib-value-box svg {
+    color: #F472B6 !important;
+    fill: currentColor !important;
+}
+
+/* Tarjetas */
+
+body .card {
+    background-color: #1C2331 !important;
+    border: 1px solid #30394A !important;
+    border-radius: 12px;
+}
+
+body .card-header {
+    background-color: #232C3D !important;
+    color: #F1F5F9 !important;
+}
+
+/* Selectores */
+
+body .selectize-control .selectize-input {
+    background: #232C3D !important;
+    color: #F1F5F9 !important;
+    border: 1px solid #475569 !important;
+}
+
+body .selectize-control .selectize-input input,
+body .selectize-control .selectize-input .item {
+    color: #F1F5F9 !important;
+}
+
+/* Pantalla de inicio */
+
+.hero-stroke {
+    background: linear-gradient(
+        115deg,
+        #1C2331,
+        #302036
+    );
+    border: 1px solid #30394A;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 18px;
+}
+
+.hero-stroke h1 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    color: #F1F5F9;
+    margin: 12px 0;
+}
+
+.hero-eyebrow {
+    color: #F472B6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    color: #CBD5E1;
+    font-size: 16px;
+    max-width: 900px;
+}
+
+.hero-author {
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+.hallazgo-stroke {
+    padding: 18px 4px;
+    border-bottom: 1px solid #30394A;
+}
+
+.hallazgo-stroke:last-child {
+    border-bottom: none;
+}
+
+.hallazgo-stroke svg {
+    color: #F472B6;
+    margin-right: 10px;
+}
+
+.hallazgo-valor {
+    color: #F472B6;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.nota-metodologica {
+    border-left: 3px solid #EC4899;
+    padding: 15px 20px;
+    background-color: #232C3D;
+    border-radius: 6px;
+    color: #CBD5E1;
+}

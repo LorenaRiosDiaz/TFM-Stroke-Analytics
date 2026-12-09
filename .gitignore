@@ -1,0 +1,37 @@
+# Entornos y archivos locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.env
+.env.*
+renv/library/
+renv/staging/
+renv/cache/
+.DS_Store
+Thumbs.db
+~$*
+*.bak
+
+# Datos y derivados individuales: no publicar sin autorización expresa.
+/data/raw/**
+!/data/raw/.gitkeep
+/data/processed/**
+!/data/processed/.gitkeep
+/results/objects/**
+/results/tables/**
+/results/figures/**
+/results/reproducibility/**
+# Los resultados agregados se aprobarán individualmente antes de añadirlos.
+/memoria/**
+/auditoria_entrega_tfm.json
+*.html
+*.log
