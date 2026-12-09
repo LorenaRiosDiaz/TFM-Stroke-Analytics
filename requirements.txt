@@ -12,3 +12,8 @@ xgboost==3.4.1
 joblib==1.6.0
 ipython==9.19.1
 ipykernel==7.4.0
+
+# Ejecución automatizada comprobada en la copia de prueba
+nbclient==0.11.0
+nbformat==5.11.1
+jupyter_client==8.10.0

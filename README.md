@@ -22,7 +22,8 @@ TFM_Stroke/
 ├── results/                     # tables/, figures/, objects/, reproducibility/
 ├── memoria/                     # documento académico local
 ├── requirements.txt
-├── renv.lock                    # generado; restauración pendiente
+├── reproducir_python_tfm.py   # ejecutor secuencial de notebooks
+├── renv.lock                    # restauración comprobada
 ├── DATA_SOURCES.md
 └── README.md
 ```
@@ -41,17 +42,22 @@ py -3.14 -m venv python\.venv
 & .\python\.venv\Scripts\python.exe -m pip check
 ```
 
-Comprobar que la versión de Python es 3.14.5. Seleccionar `python/.venv` como intérprete y kernel. `requirements.txt` fija las dependencias directas conocidas; el inventario `requirements_entorno.txt` conserva las 52 versiones originales para referencia local. La resolución de dependencias y la ejecución en una instalación limpia siguen pendientes de prueba. Si se usa Jupyter fuera de PyCharm, instalar el frontend compatible de forma separada y documentar sus versiones. El cálculo TreeSHAP del proyecto utiliza XGBoost nativo; no necesita instalar `shap`.
+Comprobar que la versión de Python es 3.14.5. Seleccionar `python/.venv` como intérprete y kernel. `requirements.txt` fija las dependencias directas conocidas; el inventario `requirements_entorno.txt` conserva las 52 versiones originales para referencia local. La instalación en un entorno virtual independiente y `pip check` se han comprobado en Windows 11. Se incluyen además las versiones de nbclient y nbformat empleadas para la ejecución automatizada. Si se usa Jupyter fuera de PyCharm, instalar el frontend compatible de forma separada y documentar sus versiones. El cálculo TreeSHAP del proyecto utiliza XGBoost nativo; no necesita instalar `shap`.
 
 ### R
 
 Usar R 4.6.1. En la copia de prueba, desde la raíz, con el `renv.lock` incluido, generado en el equipo original:
 
 ```r
-install.packages("renv", repos = "https://cloud.r-project.org")
+if (!requireNamespace("renv", quietly = TRUE)) {
+  install.packages("renv", repos = "https://cloud.r-project.org")
+}
 renv::restore(project = getwd(), prompt = TRUE)
 renv::load(project = getwd())
+renv::status()
 ```
+
+Si renv solicita activar el proyecto, seleccionar la opción de biblioteca propia (opción 1). Si RStudio reinicia la sesión, verificar el directorio de trabajo y repetir `renv::restore()` en la copia de prueba. El lockfile actualizado incorpora renv 1.3.1 sin modificar los 181 registros previos.
 
 No ejecutar `restore()` en el proyecto original. Verificar los paquetes cargados y sus versiones antes del análisis. La restauración puede requerir herramientas de compilación y dependencias del sistema según el equipo. Si no existe un lockfile verificado, consultar los inventarios originales y generar uno con `documentar_entorno_R.R`; no sustituir paquetes por versiones más recientes sin documentarlo.
 
@@ -63,6 +69,16 @@ No ejecutar `restore()` en el proyecto original. Verificar los paquetes cargados
 4. Continuar con los notebooks `04_preprocesamiento` a `11_interpretabilidad_shap`, en orden numérico. Conservar los archivos de configuración y particiones. La selección de hiperparámetros, calibración y umbral se limita a entrenamiento; el conjunto de prueba no se usa para seleccionarlos. No reajustar el modelo en función de las métricas de prueba. En una copia regenerada pueden cambiar las huellas de objetos serializados incluso cuando las predicciones coinciden numéricamente.
 5. Ejecutar el panel desde la raíz en RStudio: `shiny::runApp("dashboard")`. El panel consume las exportaciones previas; no reentrena modelos. Debe disponer de los RDS de R y las tablas agregadas de ML. Los filtros de población no alteran las métricas del modelo.
 
+### Ejecución automatizada de Python
+
+El ejecutor comprobado está diseñado para una copia local denominada `TFM-Stroke-Prueba`, con un entorno `python/.venv` propio. Desde su raíz, tras obtener los datos autorizados e instalar `requirements.txt`:
+
+```powershell
+& .\python\.venv\Scripts\python.exe .\reproducir_python_tfm.py
+```
+
+El script verifica el MD5 del CSV y ejecuta los once notebooks en orden con un kernel temporal asociado al intérprete indicado. Conserva los notebooks fuente y escribe copias ejecutadas e informes bajo `results/reproducibility/prueba_python/`. Se detiene ante un error. No subir esas salidas a GitHub: pueden contener registros individuales. Para continuar, ejecutar el R Markdown y el panel según las instrucciones anteriores.
+
 ## Verificación
 
 En la copia local completa, o en una copia de prueba tras regenerar los resultados, ejecutar con su propio intérprete:
@@ -73,12 +89,23 @@ En la copia local completa, o en una copia de prueba tras regenerar los resultad
 
 La auditoría original, tras limpiar rutas locales y usar el intérprete correcto, superó 104/104 comprobaciones estáticas. No sustituye una ejecución integral desde otra ubicación ni una evaluación de privacidad. Comparar tamaños, particiones, métricas y valores SHAP con los resultados de la memoria. Conservar los resultados originales sin cambios.
 
+### Evidencia de reproducibilidad
+
+En una copia independiente descargada del repositorio y ejecutada en el mismo ordenador Windows 11:
+
+- Python 3.14.5: 11/11 notebooks ejecutados sin errores, 149,10 segundos acumulados. Los CSV `final_resumen_test.csv` y `shap_importancia_global.csv` coincidieron byte a byte con los originales.
+- R 4.6.1: restauración de dependencias y regeneración del informe bioestadístico. Las 71 tablas HTML coincidieron en su contenido mostrado con el informe original; el inventario del informe registra 52 tablas exportadas, 17 figuras y 3 objetos RDS. No se compararon todos los objetos a precisión completa.
+- Stroke Analytics: arranque y visualización de los resultados de R, evaluación final y TreeSHAP desde la copia de prueba.
+- MD5 del conjunto de datos: `3f25a4c2f2963d969e1a156c08968577`.
+
+Estas pruebas acreditan la reproducibilidad de los resultados comprobados en una nueva ubicación y entorno de instalación en el mismo ordenador, no la validación externa clínica ni la portabilidad a todos los sistemas operativos.
+
 ## Publicación y acceso
 
 Antes de publicar el repositorio, revisar su contenido y las salidas de los notebooks; estas pueden contener registros individuales, rutas o detalles del entorno. No añadir todo el directorio sin inspección. No publicar datos, objetos, predicciones individuales ni el informe de auditoría local sin autorización. Una copia de código con salidas vacías y documentación puede ser adecuada para el repositorio, mientras que los archivos completos permanecen en la copia académica autorizada. El enlace de entrega y las condiciones de acceso se incorporarán a la memoria tras verificarlos.
 
-Estado de esta documentación: borrador de preparación de entrega, lockfile generado; pendientes fuente/licencia, instalación limpia y acceso del tribunal al repositorio.
+Estado: estudio principal reproducido en una copia independiente. Pendientes: verificación definitiva de fuente/licencia y acceso del tribunal al repositorio.
 
 ## Contenido de esta copia de código
 
-Esta copia contiene código, documentación y dependencias, sin datos ni objetos serializados ni salidas incrustadas en los notebooks. No sustituye a la copia local completa. Para reproducir los resultados y ejecutar Stroke Analytics, primero debe obtenerse el conjunto de datos autorizado y ejecutar el flujo descrito. La auditoría 104/104 se realizó en la copia completa, no en esta copia inicial de código. La restauración del entorno sigue pendiente.
+Esta copia contiene código, documentación y dependencias, sin datos ni objetos serializados ni salidas incrustadas en los notebooks. No sustituye a la copia local completa. Para reproducir los resultados y ejecutar Stroke Analytics, primero debe obtenerse el conjunto de datos autorizado y ejecutar el flujo descrito. La auditoría 104/104 se realizó en la copia completa, no en esta copia inicial de código. La restauración del entorno se ha comprobado en la copia de prueba.
